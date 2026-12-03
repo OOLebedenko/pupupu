@@ -1,0 +1,56 @@
+include_synthetic = true
+# Add [[sources]] blocks only after checking their annotation scope.
+sources = []
+
+[llm]
+base_url = "http://localhost:8000/v1"
+model = "local-model"
+temperature = 0.7
+max_tokens = 2048
+timeout = 120
+concurrency = 4
+retries = 3
+
+[generation]
+batch_size = 5
+
+[[generation.tasks]]
+domain = "networking"
+description = "Сетевые протоколы и инфраструктура"
+count = 1000
+
+[[generation.tasks]]
+domain = "aviation"
+description = "Авиация и типы воздушных судов"
+count = 1000
+
+[[generation.tasks]]
+domain = "economics"
+description = "Экономические и финансовые новости"
+count = 1000
+
+[annotation]
+batch_size = 1
+strict = true
+
+[split]
+train = 0.8
+validation = 0.1
+test = 0.1
+seed = 42
+
+[paths]
+generated = "data/raw/synthetic/generated.jsonl"
+annotated = "data/annotated/synthetic.jsonl"
+processed = "data/processed"
+
+# Example external source (remove the top-level sources = [] before uncommenting):
+# [[sources]]
+# name = "external_ner"
+# format = "conll"
+# path = "data/raw/external/ner.conll"
+# fully_annotated = false
+# [sources.label_mapping]
+# "B-PER" = "B-TERM"
+# "I-PER" = "I-TERM"
+# "O" = "O"

@@ -1,0 +1,24 @@
+include_synthetic = true
+sources = []
+[llm]
+backend = "demo"
+base_url = "http://localhost:8000/v1"
+model = "demo"
+[generation]
+batch_size = 3
+[[generation.tasks]]
+domain = "networking"
+description = "Демонстрационные примеры"
+count = 20
+[annotation]
+batch_size = 4
+strict = true
+[split]
+train = 0.8
+validation = 0.1
+test = 0.1
+seed = 42
+[paths]
+generated = "data/demo/generated.jsonl"
+annotated = "data/demo/annotated.jsonl"
+processed = "data/demo/processed"

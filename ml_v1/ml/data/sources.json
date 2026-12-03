@@ -1,0 +1,7 @@
+[
+  {"name":"manual", "path":"external/manual.jsonl", "format":"phrases", "enabled":false, "split":"auto", "complete_annotations":true},
+  {"name":"collection3", "path":"external/collection3/train.txt.gz", "format":"conll", "enabled":false, "split":"train", "complete_annotations":false},
+  {"name":"collection3", "path":"external/collection3/valid.txt.gz", "format":"conll", "enabled":false, "split":"valid", "complete_annotations":false},
+  {"name":"collection3", "path":"external/collection3/test.txt.gz", "format":"conll", "enabled":false, "split":"test", "complete_annotations":false},
+  {"name":"seccoll", "path":"external/seccoll", "format":"brat", "enabled":false, "split":"auto", "complete_annotations":false}
+]

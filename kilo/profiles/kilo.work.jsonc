@@ -1,0 +1,265 @@
+{
+  "$schema": "https://app.kilo.ai/config.json",
+  "share": "disabled",
+  "shared_agent_board": false,
+  "web_search": false,
+  "compaction": {
+    "auto": true,
+    "prune": true
+  },
+  "permission": {
+    "*": "deny",
+    "read": {
+      "*": "ask",
+      ".git": "deny",
+      ".git/**": "deny",
+      "**/.git": "deny",
+      "**/.git/**": "deny",
+      ".venv": "deny",
+      ".venv/**": "deny",
+      "**/.venv": "deny",
+      "**/.venv/**": "deny",
+      "__pycache__": "deny",
+      "__pycache__/**": "deny",
+      "**/__pycache__": "deny",
+      "**/__pycache__/**": "deny",
+      ".cache": "deny",
+      ".cache/**": "deny",
+      "**/.cache": "deny",
+      "**/.cache/**": "deny",
+      "checkpoints": "deny",
+      "checkpoints/**": "deny",
+      "**/checkpoints": "deny",
+      "**/checkpoints/**": "deny",
+      "wandb": "deny",
+      "wandb/**": "deny",
+      "**/wandb": "deny",
+      "**/wandb/**": "deny",
+      "mlruns": "deny",
+      "mlruns/**": "deny",
+      "**/mlruns": "deny",
+      "**/mlruns/**": "deny",
+      "*.safetensors": "deny",
+      "*.pt": "deny",
+      "*.pth": "deny",
+      "*.onnx": "deny",
+      "*.ckpt": "deny",
+      "*.parquet": "deny",
+      ".env": "deny",
+      "**/.env": "deny",
+      ".env.*": "deny",
+      "**/.env.*": "deny",
+      "*.env": "deny",
+      "*.env.*": "deny",
+      "*.pem": "deny",
+      "*.key": "deny"
+    },
+    "glob": "ask",
+    "grep": "ask",
+    "edit": {
+      "*": "ask",
+      ".git": "deny",
+      ".git/**": "deny",
+      "**/.git": "deny",
+      "**/.git/**": "deny",
+      ".venv": "deny",
+      ".venv/**": "deny",
+      "**/.venv": "deny",
+      "**/.venv/**": "deny",
+      "__pycache__": "deny",
+      "__pycache__/**": "deny",
+      "**/__pycache__": "deny",
+      "**/__pycache__/**": "deny",
+      ".cache": "deny",
+      ".cache/**": "deny",
+      "**/.cache": "deny",
+      "**/.cache/**": "deny",
+      "checkpoints": "deny",
+      "checkpoints/**": "deny",
+      "**/checkpoints": "deny",
+      "**/checkpoints/**": "deny",
+      "wandb": "deny",
+      "wandb/**": "deny",
+      "**/wandb": "deny",
+      "**/wandb/**": "deny",
+      "mlruns": "deny",
+      "mlruns/**": "deny",
+      "**/mlruns": "deny",
+      "**/mlruns/**": "deny",
+      "*.safetensors": "deny",
+      "*.pt": "deny",
+      "*.pth": "deny",
+      "*.onnx": "deny",
+      "*.ckpt": "deny",
+      "*.parquet": "deny",
+      ".env": "deny",
+      "**/.env": "deny",
+      ".env.*": "deny",
+      "**/.env.*": "deny",
+      "*.env": "deny",
+      "*.env.*": "deny",
+      "*.pem": "deny",
+      "*.key": "deny",
+      "AGENTS.md": "deny",
+      "**/AGENTS.md": "deny",
+      "tests/**": "deny",
+      "**/tests/**": "deny",
+      "test_*.py": "deny",
+      "*_test.py": "deny"
+    },
+    "write": {
+      "*": "ask",
+      ".git": "deny",
+      ".git/**": "deny",
+      "**/.git": "deny",
+      "**/.git/**": "deny",
+      ".venv": "deny",
+      ".venv/**": "deny",
+      "**/.venv": "deny",
+      "**/.venv/**": "deny",
+      "__pycache__": "deny",
+      "__pycache__/**": "deny",
+      "**/__pycache__": "deny",
+      "**/__pycache__/**": "deny",
+      ".cache": "deny",
+      ".cache/**": "deny",
+      "**/.cache": "deny",
+      "**/.cache/**": "deny",
+      "checkpoints": "deny",
+      "checkpoints/**": "deny",
+      "**/checkpoints": "deny",
+      "**/checkpoints/**": "deny",
+      "wandb": "deny",
+      "wandb/**": "deny",
+      "**/wandb": "deny",
+      "**/wandb/**": "deny",
+      "mlruns": "deny",
+      "mlruns/**": "deny",
+      "**/mlruns": "deny",
+      "**/mlruns/**": "deny",
+      "*.safetensors": "deny",
+      "*.pt": "deny",
+      "*.pth": "deny",
+      "*.onnx": "deny",
+      "*.ckpt": "deny",
+      "*.parquet": "deny",
+      ".env": "deny",
+      "**/.env": "deny",
+      ".env.*": "deny",
+      "**/.env.*": "deny",
+      "*.env": "deny",
+      "*.env.*": "deny",
+      "*.pem": "deny",
+      "*.key": "deny",
+      "AGENTS.md": "deny",
+      "**/AGENTS.md": "deny",
+      "tests/**": "deny",
+      "**/tests/**": "deny",
+      "test_*.py": "deny",
+      "*_test.py": "deny"
+    },
+    "apply_patch": "ask",
+    "bash": "ask",
+    "external_directory": "deny",
+    "websearch": "deny",
+    "webfetch": "deny",
+    "task": "deny",
+    "agent_manager": "deny",
+    "doom_loop": "deny"
+  },
+  "mcp": {},
+  "instructions": [],
+  "enabled_providers": [
+    "work"
+  ],
+  "model": "work/qwen3.8",
+  "provider": {
+    "work": {
+      "name": "Work vLLM",
+      "npm": "@ai-sdk/openai-compatible",
+      "options": {
+        "baseURL": "http://YOUR_SERVER:8000/v1"
+      },
+      "models": {
+        "qwen3.8": {
+          "id": "YOUR_MODEL_ID",
+          "name": "Qwen3.8",
+          "reasoning": true,
+          "tool_call": true,
+          "attachment": false,
+          "limit": {
+            "context": 131072,
+            "output": 8192
+          },
+          "options": {
+            "chat_template_kwargs": {
+              "enable_thinking": true,
+              "reasoning_effort": "low"
+            }
+          },
+          "variants": {
+            "fast": {
+              "chat_template_kwargs": {
+                "enable_thinking": false,
+                "reasoning_effort": "low"
+              }
+            },
+            "low": {
+              "chat_template_kwargs": {
+                "enable_thinking": true,
+                "reasoning_effort": "low"
+              }
+            },
+            "medium": {
+              "chat_template_kwargs": {
+                "enable_thinking": true,
+                "reasoning_effort": "medium"
+              }
+            },
+            "high": {
+              "chat_template_kwargs": {
+                "enable_thinking": true,
+                "reasoning_effort": "xhigh"
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "agent": {
+    "chat": {
+      "variant": "fast"
+    },
+    "ask": {
+      "variant": "low"
+    },
+    "plan": {
+      "variant": "medium"
+    },
+    "code": {
+      "variant": "low"
+    },
+    "debug": {
+      "variant": "medium"
+    },
+    "orchestrator": {
+      "variant": "low"
+    },
+    "reviewer": {
+      "variant": "medium"
+    },
+    "explore": {
+      "permission": {
+        "task": "deny",
+        "agent_manager": "deny"
+      }
+    },
+    "general": {
+      "permission": {
+        "task": "deny",
+        "agent_manager": "deny"
+      }
+    }
+  }
+}

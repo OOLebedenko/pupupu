@@ -1,0 +1,15 @@
+.venv/
+.git/
+__pycache__/
+.cache/
+checkpoints/
+wandb/
+mlruns/
+*.safetensors
+*.pt
+*.pth
+*.onnx
+*.ckpt
+*.parquet
+.env
+.env.*
